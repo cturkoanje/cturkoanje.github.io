@@ -1,0 +1,17 @@
+name: deploy
+
+on:
+  push:
+    branches: [master]
+
+jobs:
+  pages:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: 9dbf11953dc94d4f7c4af7919624d3ed
+    steps:
+      - uses: actions/checkout@v4
+      - name: deploy to cloudflare pages
+        if: env.CLOUDFLARE_API_TOKEN != ''
+        run: ./deploy.sh
