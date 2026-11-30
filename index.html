@@ -86,7 +86,7 @@
             overflow-x: hidden;
         }
 
-        /* Background: drifting colour fields under a fading dot grid */
+        /* background */
         .backdrop {
             position: fixed;
             inset: 0;
@@ -130,7 +130,6 @@
             max-width: 480px;
         }
 
-        /* Entrance: each .rise fades up, staggered by --i */
         .rise {
             animation: rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
             animation-delay: calc(var(--i, 0) * 70ms + 60ms);
@@ -140,7 +139,6 @@
             from { opacity: 0; transform: translateY(14px); }
         }
 
-        /* Intro */
         .intro {
             display: flex;
             flex-direction: column;
@@ -210,7 +208,7 @@
             text-wrap: pretty;
         }
 
-        /* Cards */
+        /* links */
         .section-label {
             margin: 28px 0 10px;
             font-size: 0.75rem;
@@ -235,7 +233,6 @@
             transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.25s ease, box-shadow 0.25s ease;
         }
 
-        /* Pointer-follow highlight; position set from script */
         .card::before, .social a::before {
             content: "";
             position: absolute;
@@ -289,7 +286,6 @@
             transition: transform 0.25s ease, color 0.25s ease;
         }
 
-        /* Social grid */
         .social {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -331,7 +327,6 @@
             .social a:hover svg { transform: scale(1.15); }
         }
 
-        /* Press feedback, mainly for touch */
         .card:active, .social a:active {
             transform: scale(0.975);
             transition-duration: 0.08s;
@@ -447,15 +442,14 @@
     </footer>
 
     <script>
-        // Move each card's highlight to the pointer position.
         if (matchMedia("(hover: hover)").matches) {
-            document.querySelectorAll(".card, .social a").forEach(function (el) {
-                el.addEventListener("pointermove", function (e) {
-                    var r = el.getBoundingClientRect();
-                    el.style.setProperty("--mx", (e.clientX - r.left) + "px");
-                    el.style.setProperty("--my", (e.clientY - r.top) + "px");
+            for (const el of document.querySelectorAll(".card, .social a")) {
+                el.addEventListener("pointermove", e => {
+                    const r = el.getBoundingClientRect();
+                    el.style.setProperty("--mx", `${e.clientX - r.left}px`);
+                    el.style.setProperty("--my", `${e.clientY - r.top}px`);
                 });
-            });
+            }
         }
     </script>
 
