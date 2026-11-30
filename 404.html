@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <title>Not found | Christian Turkoanje</title>
+    <meta name="robots" content="noindex">
+    <link rel="icon" type="image/png" href="/assets/favicon.png">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#f6f6f3" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#090a0d" media="(prefers-color-scheme: dark)">
+
+    <style>
+        :root {
+            --bg: #f6f6f3;
+            --surface: rgba(255, 255, 255, 0.72);
+            --text: #16181d;
+            --muted: #5d626c;
+            --border: rgba(22, 24, 29, 0.1);
+            --border-strong: rgba(22, 24, 29, 0.24);
+            --accent: #3b5bdb;
+            --accent-soft: rgba(59, 91, 219, 0.1);
+            --blob-a: #8da2fb;
+            --blob-b: #63e6be;
+            --blob-c: #ffc9a8;
+            --blob-opacity: 0.5;
+            --dot: rgba(22, 24, 29, 0.09);
+            --spot: rgba(59, 91, 219, 0.1);
+            --shadow: 0 1px 2px rgba(22, 24, 29, 0.04), 0 10px 30px rgba(22, 24, 29, 0.07);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #090a0d;
+                --surface: rgba(24, 26, 32, 0.66);
+                --text: #f1f3f5;
+                --muted: #9aa1ad;
+                --border: rgba(255, 255, 255, 0.09);
+                --border-strong: rgba(255, 255, 255, 0.24);
+                --accent: #91a7ff;
+                --accent-soft: rgba(145, 167, 255, 0.13);
+                --blob-a: #3b5bdb;
+                --blob-b: #0f9d76;
+                --blob-c: #9c36b5;
+                --blob-opacity: 0.34;
+                --dot: rgba(255, 255, 255, 0.08);
+                --spot: rgba(145, 167, 255, 0.13);
+                --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 30px rgba(0, 0, 0, 0.35);
+            }
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+
+        html {
+            -webkit-text-size-adjust: 100%;
+            background: var(--bg);
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding:
+                calc(clamp(36px, 9vh, 96px) + env(safe-area-inset-top))
+                calc(20px + env(safe-area-inset-right))
+                calc(24px + env(safe-area-inset-bottom))
+                calc(20px + env(safe-area-inset-left));
+            font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+            font-size: 16px;
+            line-height: 1.5;
+            color: var(--text);
+            -webkit-font-smoothing: antialiased;
+            -webkit-tap-highlight-color: transparent;
+            overflow-x: hidden;
+        }
+
+        /* background */
+        .backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .blob {
+            position: absolute;
+            width: 60vmax;
+            height: 60vmax;
+            max-width: 760px;
+            max-height: 760px;
+            border-radius: 50%;
+            filter: blur(90px);
+            opacity: var(--blob-opacity);
+            will-change: transform;
+        }
+
+        .blob-a { background: var(--blob-a); top: -22%; left: -18%; animation: drift-a 26s ease-in-out infinite alternate; }
+        .blob-b { background: var(--blob-b); top: -12%; right: -24%; animation: drift-b 32s ease-in-out infinite alternate; }
+        .blob-c { background: var(--blob-c); bottom: -34%; left: 18%; animation: drift-c 38s ease-in-out infinite alternate; }
+
+        @keyframes drift-a { to { transform: translate3d(14vw, 10vh, 0) scale(1.15); } }
+        @keyframes drift-b { to { transform: translate3d(-16vw, 14vh, 0) scale(0.9); } }
+        @keyframes drift-c { to { transform: translate3d(-10vw, -12vh, 0) scale(1.2); } }
+
+        .backdrop::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(var(--dot) 1px, transparent 1.5px);
+            background-size: 22px 22px;
+            -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 20%, transparent 75%);
+            mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 20%, transparent 75%);
+        }
+
+        main {
+            width: 100%;
+            max-width: 480px;
+        }
+
+        .rise {
+            animation: rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+            animation-delay: calc(var(--i, 0) * 70ms + 60ms);
+        }
+
+        @keyframes rise {
+            from { opacity: 0; transform: translateY(14px); }
+        }
+
+        .intro {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            margin-bottom: 30px;
+        }
+
+        .avatar-wrap {
+            position: relative;
+            margin-bottom: 20px;
+            animation: pop 0.8s cubic-bezier(0.2, 1.3, 0.3, 1) both;
+        }
+
+        .avatar-wrap::before {
+            content: "";
+            position: absolute;
+            inset: -3px;
+            border-radius: 31px;
+            background: conic-gradient(from var(--spin, 0deg), var(--blob-a), var(--blob-b), var(--blob-c), var(--blob-a));
+            animation: spin 8s linear infinite;
+        }
+
+        .avatar {
+            position: relative;
+            display: block;
+            width: 88px;
+            height: 88px;
+            border-radius: 28px;
+            object-fit: cover;
+            background: var(--bg);
+            border: 3px solid var(--bg);
+        }
+
+        @property --spin {
+            syntax: "<angle>";
+            inherits: false;
+            initial-value: 0deg;
+        }
+
+        @keyframes spin { to { --spin: 360deg; } }
+
+        @keyframes pop {
+            from { opacity: 0; transform: scale(0.8); }
+        }
+
+        h1 {
+            margin: 0;
+            font-size: clamp(1.9rem, 8vw, 2.5rem);
+            font-weight: 700;
+            line-height: 1.08;
+            letter-spacing: -0.03em;
+            text-wrap: balance;
+        }
+
+        .handle {
+            margin-top: 8px;
+            font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+            font-size: 0.9rem;
+            color: var(--accent);
+        }
+
+        .bio {
+            margin: 12px 0 0;
+            font-size: 1.05rem;
+            color: var(--muted);
+            max-width: 34ch;
+            text-wrap: pretty;
+        }
+
+        .lost { margin-top: 12vh; }
+
+        .code {
+            font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+            font-size: 0.9rem;
+            color: var(--accent);
+        }
+
+        .lost a {
+            display: inline-block;
+            margin-top: 22px;
+            padding: 12px 18px;
+            border-radius: 14px;
+            background: var(--text);
+            color: var(--bg);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="backdrop" aria-hidden="true">
+        <div class="blob blob-a"></div>
+        <div class="blob blob-b"></div>
+        <div class="blob blob-c"></div>
+    </div>
+
+    <main class="lost">
+        <div class="code rise">404</div>
+        <h1 class="rise" style="--i:1">Nothing here</h1>
+        <p class="bio rise" style="--i:2">That page doesn't exist, or it moved.</p>
+        <a class="rise" style="--i:3" href="/">Back home</a>
+    </main>
+
+</body>
+</html>

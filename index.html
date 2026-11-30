@@ -7,7 +7,8 @@
     <title>Christian Turkoanje</title>
     <meta name="description" content="Christian Turkoanje: data analyst, independent app developer at CTT Apps, and traveler.">
     <link rel="canonical" href="https://christiant.me/">
-    <link rel="icon" type="image/png" href="https://github.com/cturkoanje.png">
+    <link rel="icon" type="image/png" href="/assets/favicon.png">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
     <meta name="color-scheme" content="light dark">
     <meta name="theme-color" content="#f6f6f3" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#090a0d" media="(prefers-color-scheme: dark)">
@@ -15,9 +16,31 @@
     <meta property="og:type" content="profile">
     <meta property="og:title" content="Christian Turkoanje">
     <meta property="og:description" content="Data analyst, independent app developer at CTT Apps, and traveler.">
-    <meta property="og:image" content="https://github.com/cturkoanje.png">
+    <meta property="og:image" content="https://christiant.me/assets/og.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
     <meta property="og:url" content="https://christiant.me/">
-    <meta name="twitter:card" content="summary">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "@id": "https://christiant.me/#me",
+        "name": "Christian Turkoanje",
+        "url": "https://christiant.me/",
+        "image": "https://christiant.me/assets/avatar.jpg",
+        "jobTitle": "Data Analyst",
+        "worksFor": { "@type": "Organization", "name": "CTT Apps", "url": "https://cttapps.com/" },
+        "sameAs": [
+            "https://github.com/cturkoanje",
+            "https://linkedin.com/in/cturkoanje",
+            "https://instagram.com/cturkoanje",
+            "https://x.com/cturkoanje",
+            "https://facebook.com/cturkoanje"
+        ]
+    }
+    </script>
 
     <style>
         :root {
@@ -218,7 +241,66 @@
             color: var(--muted);
         }
 
-        .card, .social a {
+        .section-head {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .section-head .section-label { margin: 0; }
+
+        .section-head a {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 6px 0;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .section-head a svg { transition: transform 0.25s ease; }
+
+        .apps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            list-style: none;
+            margin: 0 0 10px;
+            padding: 0;
+        }
+
+        .apps a {
+            flex-direction: column;
+            align-items: flex-start;
+            height: 100%;
+            padding: 14px;
+            border-radius: 18px;
+            box-shadow: var(--shadow);
+        }
+
+        .apps img {
+            width: 52px;
+            height: 52px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            transition: transform 0.35s cubic-bezier(0.2, 1.4, 0.3, 1);
+        }
+
+        .apps strong {
+            font-weight: 650;
+            letter-spacing: -0.01em;
+        }
+
+        .apps span {
+            font-size: 0.8rem;
+            line-height: 1.35;
+            color: var(--muted);
+        }
+
+        .card, .social a, .apps a {
             position: relative;
             overflow: hidden;
             display: flex;
@@ -233,7 +315,7 @@
             transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.25s ease, box-shadow 0.25s ease;
         }
 
-        .card::before, .social a::before {
+        .card::before, .social a::before, .apps a::before {
             content: "";
             position: absolute;
             inset: 0;
@@ -314,11 +396,13 @@
         svg { display: block; }
 
         @media (hover: hover) {
-            .card:hover, .social a:hover {
+            .card:hover, .social a:hover, .apps a:hover {
                 transform: translateY(-3px);
                 border-color: var(--border-strong);
             }
-            .card:hover::before, .social a:hover::before { opacity: 1; }
+            .card:hover::before, .social a:hover::before, .apps a:hover::before { opacity: 1; }
+            .apps a:hover img { transform: scale(1.07) rotate(-3deg); }
+            .section-head a:hover svg { transform: translate(2px, -2px); }
             .card:hover .card-icon { transform: scale(1.08) rotate(-4deg); }
             .card:hover .arrow {
                 transform: translate(3px, -3px);
@@ -327,7 +411,7 @@
             .social a:hover svg { transform: scale(1.15); }
         }
 
-        .card:active, .social a:active {
+        .card:active, .social a:active, .apps a:active {
             transform: scale(0.975);
             transition-duration: 0.08s;
         }
@@ -350,7 +434,14 @@
             .bio { font-size: 1rem; }
         }
 
+        @media (max-width: 400px) {
+            .apps { gap: 8px; }
+            .apps a { padding: 12px 10px; }
+            .apps img { width: 44px; height: 44px; margin-bottom: 10px; }
+        }
+
         @media (max-width: 330px) {
+            .apps { grid-template-columns: repeat(2, 1fr); }
             .social { grid-template-columns: 1fr; }
         }
 
@@ -373,25 +464,65 @@
     <main>
         <header class="intro">
             <div class="avatar-wrap">
-                <img src="https://github.com/cturkoanje.png" alt="Portrait of Christian" class="avatar" width="88" height="88">
+                <img src="/assets/avatar.jpg" alt="Portrait of Christian" class="avatar" width="88" height="88">
             </div>
             <h1 class="rise" style="--i:1">Christian Turkoanje</h1>
             <div class="handle rise" style="--i:2">@cturkoanje</div>
             <p class="bio rise" style="--i:3">Data analyst, independent app developer, and traveler.</p>
         </header>
 
-        <a class="card rise" style="--i:4" href="https://cttapps.com">
-            <span class="card-icon" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
-            </span>
-            <span class="card-body">
-                <span class="card-title">CTT Apps</span>
-                <span class="card-sub">My app studio: MyTLC, MyVV, Umbro, Batt Juice, Overlook</span>
-            </span>
-            <svg class="arrow" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
-        </a>
+        <div class="section-head rise" style="--i:4">
+            <h2 class="section-label">Apps</h2>
+            <a href="https://cttapps.com">CTT Apps
+                <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+            </a>
+        </div>
+        <ul class="apps">
+            <li class="rise" style="--i:5">
+                <a href="https://mytlc.app/">
+                    <img src="/assets/mytlc.png" alt="" width="52" height="52" loading="lazy">
+                    <strong>MyTLC</strong>
+                    <span>Work schedules</span>
+                </a>
+            </li>
+            <li class="rise" style="--i:6">
+                <a href="https://myvv.io/">
+                    <img src="/assets/myvv.png" alt="" width="52" height="52" loading="lazy">
+                    <strong>MyVV</strong>
+                    <span>Cruise companion</span>
+                </a>
+            </li>
+            <li class="rise" style="--i:7">
+                <a href="https://umbro.app/">
+                    <img src="/assets/umbro.png" alt="" width="52" height="52" loading="lazy">
+                    <strong>Umbro</strong>
+                    <span>Eclipse tracker</span>
+                </a>
+            </li>
+            <li class="rise" style="--i:8">
+                <a href="https://battjuice.app/">
+                    <img src="/assets/battjuice.png" alt="" width="52" height="52" loading="lazy">
+                    <strong>Batt Juice</strong>
+                    <span>Mac power meter</span>
+                </a>
+            </li>
+            <li class="rise" style="--i:9">
+                <a href="https://overlookcam.app/">
+                    <img src="/assets/overlook.png" alt="" width="52" height="52" loading="lazy">
+                    <strong>Overlook</strong>
+                    <span>Rivian footage</span>
+                </a>
+            </li>
+            <li class="rise" style="--i:10">
+                <a href="https://cttapps.com/hometime">
+                    <img src="/assets/hometime.png" alt="" width="52" height="52" loading="lazy">
+                    <strong>Hometime</strong>
+                    <span>Time zone alarms</span>
+                </a>
+            </li>
+        </ul>
 
-        <a class="card rise" style="--i:5" href="https://whereisct.com">
+        <a class="card where rise" style="--i:11" href="https://whereisct.com">
             <span class="card-icon" aria-hidden="true">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
             </span>
@@ -402,33 +533,33 @@
             <svg class="arrow" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
         </a>
 
-        <h2 class="section-label rise" style="--i:6">Elsewhere</h2>
+        <h2 class="section-label rise" style="--i:12">Elsewhere</h2>
         <ul class="social">
-            <li class="rise" style="--i:7">
+            <li class="rise" style="--i:13">
                 <a href="https://github.com/cturkoanje" rel="me">
                     <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
                     GitHub
                 </a>
             </li>
-            <li class="rise" style="--i:8">
+            <li class="rise" style="--i:14">
                 <a href="https://linkedin.com/in/cturkoanje" rel="me">
                     <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
                     LinkedIn
                 </a>
             </li>
-            <li class="rise" style="--i:9">
+            <li class="rise" style="--i:15">
                 <a href="https://instagram.com/cturkoanje" rel="me">
                     <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="0.6" fill="currentColor"/></svg>
                     Instagram
                 </a>
             </li>
-            <li class="rise" style="--i:10">
+            <li class="rise" style="--i:16">
                 <a href="https://x.com/cturkoanje" rel="me">
                     <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>
                     X
                 </a>
             </li>
-            <li class="rise" style="--i:11">
+            <li class="rise" style="--i:17">
                 <a href="https://facebook.com/cturkoanje" rel="me">
                     <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
                     Facebook
@@ -437,13 +568,13 @@
         </ul>
     </main>
 
-    <footer class="rise" style="--i:12">
+    <footer class="rise" style="--i:18">
         &copy; 2026 Christian Turkoanje
     </footer>
 
     <script>
         if (matchMedia("(hover: hover)").matches) {
-            for (const el of document.querySelectorAll(".card, .social a")) {
+            for (const el of document.querySelectorAll(".card, .social a, .apps a")) {
                 el.addEventListener("pointermove", e => {
                     const r = el.getBoundingClientRect();
                     el.style.setProperty("--mx", `${e.clientX - r.left}px`);
