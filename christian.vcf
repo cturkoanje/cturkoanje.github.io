@@ -1,0 +1,11 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Turkoanje;Christian;;;
+FN:Christian Turkoanje
+ORG:CTT Apps
+EMAIL;TYPE=INTERNET:me@christiant.me
+URL:https://christiant.me
+URL:https://cttapps.com
+X-SOCIALPROFILE;TYPE=linkedin:https://linkedin.com/in/cturkoanje
+X-SOCIALPROFILE;TYPE=github:https://github.com/cturkoanje
+END:VCARD

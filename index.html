@@ -29,7 +29,7 @@
         "@id": "https://christiant.me/#me",
         "name": "Christian Turkoanje",
         "url": "https://christiant.me/",
-        "image": "https://christiant.me/assets/avatar.jpg",
+        "image": "https://christiant.me/assets/avatar.webp",
         "email": "mailto:me@christiant.me",
         "jobTitle": "Data Analyst",
         "worksFor": { "@type": "Organization", "name": "CTT Apps", "url": "https://cttapps.com/" },
@@ -379,6 +379,110 @@
             to { box-shadow: 0 0 0 7px rgba(47, 179, 68, 0); }
         }
 
+        .live.stale {
+            background: var(--muted);
+            animation: none;
+        }
+
+        .actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 18px;
+        }
+
+        .actions a, .actions button, dialog button {
+            padding: 9px 15px;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            background: var(--surface);
+            color: inherit;
+            font: inherit;
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .actions a {
+            background: var(--text);
+            border-color: var(--text);
+            color: var(--bg);
+        }
+
+        .actions a:active, .actions button:active { transform: scale(0.96); }
+
+        .trips {
+            list-style: none;
+            margin: 0;
+            padding: 4px 16px;
+            background: var(--surface);
+            -webkit-backdrop-filter: blur(18px) saturate(1.4);
+            backdrop-filter: blur(18px) saturate(1.4);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .trips li {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 2px 12px;
+            padding: 12px 0;
+        }
+
+        .trips li + li { border-top: 1px solid var(--border); }
+
+        .trips strong {
+            font-weight: 650;
+            letter-spacing: -0.01em;
+        }
+
+        .trips time {
+            font-size: 0.85rem;
+            font-variant-numeric: tabular-nums;
+            color: var(--accent);
+            white-space: nowrap;
+        }
+
+        .trips span {
+            grid-column: 1 / -1;
+            font-size: 0.85rem;
+            color: var(--muted);
+        }
+
+        #trips { animation: rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+
+        dialog {
+            padding: 22px;
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            background: var(--bg);
+            color: var(--text);
+            text-align: center;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+        }
+
+        dialog[open] { animation: pop 0.3s cubic-bezier(0.2, 1.2, 0.3, 1); }
+
+        dialog::backdrop {
+            background: rgba(0, 0, 0, 0.45);
+            -webkit-backdrop-filter: blur(6px);
+            backdrop-filter: blur(6px);
+        }
+
+        dialog img {
+            display: block;
+            border-radius: 14px;
+        }
+
+        dialog p {
+            margin: 12px 0 14px;
+            font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+            font-size: 0.9rem;
+            color: var(--muted);
+        }
+
         .arrow {
             flex: none;
             color: var(--muted);
@@ -420,6 +524,7 @@
             .card:hover::before, .social a:hover::before, .apps a:hover::before { opacity: 1; }
             .apps a:hover img { transform: scale(1.07) rotate(-3deg); }
             .section-head a:hover svg { transform: translate(2px, -2px); }
+            .actions a:hover, .actions button:hover, dialog button:hover { border-color: var(--border-strong); }
             .card:hover .card-icon { transform: scale(1.08) rotate(-4deg); }
             .card:hover .arrow {
                 transform: translate(3px, -3px);
@@ -481,11 +586,15 @@
     <main>
         <header class="intro">
             <div class="avatar-wrap">
-                <img src="/assets/avatar.jpg" alt="Portrait of Christian" class="avatar" width="88" height="88">
+                <img src="/assets/avatar.webp" alt="Portrait of Christian" class="avatar" width="88" height="88">
             </div>
             <h1 class="rise" style="--i:1">Christian Turkoanje</h1>
             <div class="handle rise" style="--i:2">@cturkoanje</div>
             <p class="bio rise" style="--i:3">Data analyst, independent app developer, and traveler.</p>
+            <div class="actions rise" style="--i:3">
+                <a href="/christian.vcf" download>Save contact</a>
+                <button type="button" id="qr-open">QR code</button>
+            </div>
         </header>
 
         <div class="section-head rise" style="--i:4">
@@ -497,42 +606,42 @@
         <ul class="apps">
             <li class="rise" style="--i:5">
                 <a href="https://mytlc.app/">
-                    <img src="/assets/mytlc.png" alt="" width="52" height="52" loading="lazy">
+                    <img src="/assets/mytlc.webp" alt="" width="52" height="52" loading="lazy">
                     <strong>MyTLC</strong>
                     <span>Work schedules</span>
                 </a>
             </li>
             <li class="rise" style="--i:6">
                 <a href="https://myvv.io/">
-                    <img src="/assets/myvv.png" alt="" width="52" height="52" loading="lazy">
+                    <img src="/assets/myvv.webp" alt="" width="52" height="52" loading="lazy">
                     <strong>MyVV</strong>
                     <span>Cruise companion</span>
                 </a>
             </li>
             <li class="rise" style="--i:7">
                 <a href="https://umbro.app/">
-                    <img src="/assets/umbro.png" alt="" width="52" height="52" loading="lazy">
+                    <img src="/assets/umbro.webp" alt="" width="52" height="52" loading="lazy">
                     <strong>Umbro</strong>
                     <span>Eclipse tracker</span>
                 </a>
             </li>
             <li class="rise" style="--i:8">
                 <a href="https://battjuice.app/">
-                    <img src="/assets/battjuice.png" alt="" width="52" height="52" loading="lazy">
+                    <img src="/assets/battjuice.webp" alt="" width="52" height="52" loading="lazy">
                     <strong>Batt Juice</strong>
                     <span>Mac power meter</span>
                 </a>
             </li>
             <li class="rise" style="--i:9">
                 <a href="https://overlookcam.app/">
-                    <img src="/assets/overlook.png" alt="" width="52" height="52" loading="lazy">
+                    <img src="/assets/overlook.webp" alt="" width="52" height="52" loading="lazy">
                     <strong>Overlook</strong>
                     <span>Rivian footage</span>
                 </a>
             </li>
             <li class="rise" style="--i:10">
                 <a href="https://cttapps.com/hometime">
-                    <img src="/assets/hometime.png" alt="" width="52" height="52" loading="lazy">
+                    <img src="/assets/hometime.webp" alt="" width="52" height="52" loading="lazy">
                     <strong>Hometime</strong>
                     <span>Time zone alarms</span>
                 </a>
@@ -549,6 +658,11 @@
             </span>
             <svg class="arrow" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
         </a>
+
+        <div id="trips" hidden>
+            <h2 class="section-label">Coming up</h2>
+            <ul class="trips"></ul>
+        </div>
 
         <h2 class="section-label rise" style="--i:12">Elsewhere</h2>
         <ul class="social">
@@ -591,6 +705,12 @@
         </ul>
     </main>
 
+    <dialog id="qr">
+        <img src="/assets/qr.svg" alt="QR code for christiant.me" width="220" height="220">
+        <p>christiant.me</p>
+        <form method="dialog"><button>Close</button></form>
+    </dialog>
+
     <footer class="rise" style="--i:19">
         &copy; 2026 Christian Turkoanje
     </footer>
@@ -606,16 +726,51 @@
             }
         }
 
+        const qr = document.getElementById("qr");
+        document.getElementById("qr-open").onclick = () => qr.showModal();
+        qr.onclick = e => { if (e.target === qr) qr.close(); };
+
+        const day = d => new Date(d).toLocaleDateString("en-US", { month: "short", day: "numeric" });
+
+        function ago(date) {
+            const mins = Math.round((Date.now() - new Date(date)) / 60000);
+            if (mins < 90) return `${mins} min ago`;
+            if (mins < 60 * 36) return `${Math.round(mins / 60)} hours ago`;
+            return `${Math.round(mins / 1440)} days ago`;
+        }
+
         fetch("/api/now")
             .then(r => r.ok ? r.json() : null)
             .then(d => {
-                if (!d || !d.city) return;
-                const el = document.getElementById("where");
-                const dot = document.createElement("i");
-                dot.className = "live";
-                let text = `In ${d.city} right now`;
-                if (d.next) text += `. Next: ${d.next.place}, ${d.next.when}`;
-                el.replaceChildren(dot, text);
+                if (!d) return;
+
+                if (d.city) {
+                    const fresh = d.seen && Date.now() - new Date(d.seen) < 3 * 3600 * 1000;
+                    const dot = document.createElement("i");
+                    dot.className = fresh ? "live" : "live stale";
+                    const text = fresh ? `In ${d.city} right now`
+                        : d.seen ? `Last seen in ${d.city}, ${ago(d.seen)}`
+                        : `Last seen in ${d.city}`;
+                    document.getElementById("where").replaceChildren(dot, text);
+                }
+
+                if (d.trips?.length) {
+                    const list = document.querySelector(".trips");
+                    for (const t of d.trips) {
+                        const li = document.createElement("li");
+                        const name = document.createElement("strong");
+                        const when = document.createElement("time");
+                        const places = document.createElement("span");
+                        const from = day(t.start), to = day(t.end);
+                        name.textContent = t.name;
+                        when.textContent = from === to ? from : `${from} \u2013 ${to}`;
+                        const more = t.places.length - 3;
+                        places.textContent = t.places.slice(0, 3).join(" \u00b7 ") + (more > 0 ? ` +${more} more` : "");
+                        li.append(name, when, places);
+                        list.append(li);
+                    }
+                    document.getElementById("trips").hidden = false;
+                }
             })
             .catch(() => {});
     </script>
